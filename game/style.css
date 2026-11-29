@@ -3,3 +3,26 @@
 .result{top:250px;padding:22px}.result h2{font-size:26px;margin:10px 0}.result p{margin:8px 0}.resultScore{margin:12px 0;padding-bottom:10px}.resultScore b{font-size:48px}.resultGrid{gap:10px;margin:14px 0}.result .tiny{font-size:9px!important}
 
 body:has(#title:not(.hidden)) #metrics{visibility:hidden}.title-stamp{top:65px}
+
+/* v2 keeps the tray legible while making room for all nine experiments. */
+aside{width:218px;padding:13px 12px;overflow:hidden}
+.part{height:51px;margin-top:4px;padding:5px 5px 5px 58px}
+.part canvas{left:2px;top:5px;width:50px;height:40px}
+.part b{font-size:11px;white-space:nowrap}.part small{font-size:9px;white-space:nowrap}.part .key{font-size:7px}
+.precision{margin-top:10px;padding-top:8px}.precision p{margin:6px 0}
+#goals{position:absolute;left:264px;top:217px;width:282px;background:#182128d9;border-left:3px solid #e8a33d;padding:10px 12px;color:#eee8da;z-index:2;pointer-events:none}
+#goals #starCount{float:right;color:#e8a33d;letter-spacing:0}
+#goalList{display:flex;gap:5px;margin-top:7px}
+.goal{flex:1;min-width:0;border-top:2px solid #5a686b;padding-top:5px;color:#8e9995;font-size:9px;line-height:1.2}.goal b{display:block;font-size:15px;color:#687575;margin-bottom:3px}.goal.done{border-color:#e8a33d;color:#e8dfc8}.goal.done b{color:#e8a33d}
+#simulation{position:absolute;right:22px;top:210px;width:236px;background:#eee8dadf;border-top:4px solid #e8a33d;padding:10px 12px;z-index:3;box-shadow:4px 4px 0 #13191d55}
+#simulation .eyebrow{color:#23272f}#simulation .eyebrow span{float:right;color:#9b6525;letter-spacing:0}
+#simulation label{display:block;font-size:9px;font-weight:850;letter-spacing:1px;margin-top:8px;color:#555b58}#simulation output{float:right;font-size:10px;color:#9b6525;letter-spacing:0}#simulation input{display:block;width:100%;accent-color:#d48e2f;margin:3px 0 0}
+#simulation button{margin-top:7px;padding:6px 7px;background:#d9d3c6;color:#4c514f;font-size:9px;font-weight:850;letter-spacing:.2px}#simulation button.active{background:#e8a33d;color:#23272f}#simulation kbd{float:right;margin:0}
+.resultStars{display:flex;gap:8px;background:#e4dac6;padding:7px 9px;margin:10px 0 7px;color:#898779;font-size:11px;letter-spacing:1px}.resultStars .earned{color:#bd7622}.resultStars b{font-size:16px}
+body:has(#title:not(.hidden)) #goals,body:has(#title:not(.hidden)) #simulation{visibility:hidden}
+body:has(#result:not(.hidden)) #simulation{visibility:hidden}
+
+/* Keep the challenge copy and live readout clear of its scorecard. */
+#goals{top:286px}
+.result{top:150px;right:32px;width:360px;padding:20px}
+.result h2{font-size:25px;margin:8px 0}.result p{margin:7px 0}.resultScore{margin:10px 0;padding-bottom:8px}.resultScore b{font-size:46px}.resultGrid{gap:8px;margin:11px 0}
