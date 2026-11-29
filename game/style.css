@@ -41,3 +41,9 @@ body:has(#result:not(.hidden)) #metrics{top:158px;right:28px}
 body:has(#result:not(.hidden)) .result{top:224px;padding:16px}
 body:has(#result:not(.hidden)) .result h2{font-size:23px}
 body:has(#result:not(.hidden)) .resultScore b{font-size:40px}
+
+/* Keep the score readable above the bright dusk horizon. */
+#metrics{top:150px;right:22px;gap:22px;padding:7px 10px 5px;background:#182128df;border-left:3px solid #e8a33d;box-shadow:3px 3px 0 #13191d55}
+body:has(#result:not(.hidden)) #metrics{top:150px;right:22px}
+body:has(#title:not(.hidden)) .overlay{background:linear-gradient(90deg,#eee8da 0%,#eee8da 36%,#eee8dad9 44%,#eee8da72 54%,#eee8da00 68%)}
+body:has(#title:not(.hidden)) #objective,body:has(#title:not(.hidden)) #live{visibility:hidden}
