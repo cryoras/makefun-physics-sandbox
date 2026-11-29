@@ -1,14 +1,15 @@
-// The nine buildable parts: each has a deliberately different mass, surface and job.
+// The ten buildable parts: each has a deliberately different mass, surface and job.
 export const PARTS=[
-  {id:'wood',name:'Wooden beam',note:'Light / high friction',w:112,h:20,density:.0018,color:'#b88148'},
-  {id:'steel',name:'Steel girder',note:'Heavy / rigid',w:128,h:20,density:.0055,color:'#7d969b'},
-  {id:'stone',name:'Stone block',note:'Heaviest / low bounce',w:48,h:40,density:.009,color:'#9a998f'},
-  {id:'wheel',name:'Wheel',note:'Rubber / rolls & grips',r:26,density:.0025,color:'#3c4143'},
-  {id:'motor',name:'Motorized wheel',note:'Powered / drives chassis',r:27,density:.0028,color:'#354347'},
-  {id:'spring',name:'Spring',note:'Elastic / bounces back',w:86,h:14,density:.0012,color:'#d49a3a'},
-  {id:'rope',name:'Rope / cable',note:'Flexible / sags under load',w:96,h:8,density:.0007,color:'#b9905c'},
-  {id:'ball',name:'Steel ball',note:'Heavy / lively bounce',r:19,density:.0055,color:'#93a6a9'},
-  {id:'wreck',name:'Wrecking ball',note:'Massive / demolition',r:34,density:.008,color:'#5e6d72'}
+  {id:'wood',cost:12,name:'Wooden beam',note:'Light / high friction',w:112,h:20,density:.0018,color:'#b88148'},
+  {id:'steel',cost:35,name:'Steel girder',note:'Heavy / rigid',w:128,h:20,density:.0055,color:'#7d969b'},
+  {id:'stone',cost:28,name:'Stone block',note:'Heaviest / low bounce',w:48,h:40,density:.009,color:'#9a998f'},
+  {id:'wheel',cost:25,name:'Wheel',note:'Rubber / rolls & grips',r:26,density:.0025,color:'#3c4143'},
+  {id:'motor',cost:95,name:'Motorized wheel',note:'Powered / drives chassis',r:27,density:.0028,color:'#354347'},
+  {id:'spring',cost:70,name:'Spring',note:'Elastic / bounces back',w:86,h:14,density:.0012,color:'#d49a3a'},
+  {id:'rope',cost:65,name:'Rope / cable',note:'Flexible / sags under load',w:96,h:8,density:.0007,color:'#b9905c'},
+  {id:'ball',cost:40,name:'Steel ball',note:'Heavy / lively bounce',r:19,density:.0055,color:'#93a6a9'},
+  {id:'wreck',cost:85,name:'Wrecking ball',note:'Massive / demolition',r:34,density:.008,color:'#5e6d72'},
+  {id:'tnt',cost:120,name:'TNT / Bomb',note:'Impact / Wreck fuse 2.8 s',w:36,h:40,density:.003,color:'#c85b32'}
 ];
 
 export function makePart(type,x,y,angle=0){
@@ -56,6 +57,7 @@ export function drawPart(c,b,ghost=false,heatmap=false){
     c.fillStyle='#f0d09b';c.fillRect(-p.w/2-2,-3,5,6);c.fillRect(p.w/2-3,-3,5,6);
   }else{
     c.fillRect(-p.w/2,-p.h/2,p.w,p.h);c.strokeRect(-p.w/2,-p.h/2,p.w,p.h);c.shadowBlur=0;c.shadowOffsetY=0;
+    if(p.id==='tnt'){c.fillStyle='#efbe68';c.fillRect(-18,-5,36,10);c.fillStyle='#322b26';c.font='900 11px system-ui';c.textAlign='center';c.fillText('TNT',0,4);c.strokeStyle='#e8a33d';c.beginPath();c.moveTo(0,-20);c.quadraticCurveTo(12,-33,17,-23);c.stroke();}
     if(p.id==='wood'){c.strokeStyle='#785129';c.lineWidth=1;for(let i=0;i<3;i++){c.beginPath();c.moveTo(-p.w/2+5,-5+i*5);c.bezierCurveTo(-20,-9+i*5,12,0+i*4,p.w/2-5,-5+i*5);c.stroke();}c.beginPath();c.ellipse(20,0,8,3,0,0,7);c.stroke();}
     if(p.id==='steel'){c.fillStyle='#455e65';c.fillRect(-p.w/2+3,-3,p.w-6,6);c.fillStyle='#c6d0c9';for(const x of [-p.w/2+8,p.w/2-8])for(const y of [-5,5]){c.beginPath();c.arc(x,y,2,0,7);c.fill();}}
     if(p.id==='stone'){c.fillStyle='#b0afa2';c.fillRect(-21,-17,42,3);c.strokeStyle='#666b65';c.lineWidth=1.5;c.beginPath();c.moveTo(-8,-19);c.lineTo(-4,-6);c.lineTo(8,0);c.lineTo(2,10);c.lineTo(10,20);c.moveTo(8,0);c.lineTo(24,-5);c.stroke();for(let i=0;i<10;i++)c.fillRect((i*17%40)-20,(i*13%32)-16,2,2);}

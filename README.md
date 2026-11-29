@@ -29,7 +29,7 @@ Open **http://localhost:8080**. Play with keyboard and mouse.
 | Click a part in the toolbar, then click the grid | Place a part (grid snap + ghost preview) |
 | R / Shift+R | Rotate 15° / 90° |
 | Right-click a placed part | Remove it |
-| G / 1–6 | Toggle snap / select a part |
+| G / 1–9 / 0 | Toggle snap / select a part (0 = TNT) |
 | Space or Run button | Start / pause the simulation |
 | Z / Undo button | Undo the last placement |
 | Clear button | Clear the build |
@@ -48,7 +48,7 @@ Deterministic, rendered from the game's own code with `seed=1`:
 - Physics: matter-js, vendored locally as `game/vendor/matter.min.js`
 - All assets local, zero network requests, system font stack only
 - Source split by job: `game/src/physics.js`, `parts.js`, `build.js`,
-  `render.js`, `input.js`, `audio.js`, `shots.js`, `main.js`, `config.js`
+  `render.js`, `input.js`, `audio.js`, `shots.js`, `scoring.js`, `telemetry.js`, `main.js`, `config.js`
 
 
 Bridge steel girders bolt automatically when their ends meet within 16 pixels.
@@ -76,3 +76,25 @@ All scenes use the real placement, launch, fixed-step physics and scoring code.
 
 Matter.js 0.20.0 is the supplied official minified build (MIT), SHA-256
 `72d30be0f579eb02ce1e0b6f9d359a4f392e6837e5a26ba8be5dbee7f88e24ae`.
+
+## v3 demolition workshop
+
+All ten parts have prices. Free Build has unlimited funds; Tower and Bridge
+allow $900, Wreck $800. Target structures, test loads and the three launch
+balls are free. Remove/undo refunds placements; rebuild restores the blueprint.
+Select TNT with **0**: a strong collision ignites it in any mode, or its 2.8 s
+simulation fuse ignites it in Wreck. Explosions apply radial velocity impulses.
+
+Destruction awards are driven by strong impacts, broken rope joints or parts
+moving/rotating substantially from their blueprint under load. A body scores
+once per run. Chains expire after two simulation seconds without a break.
+Shards counts the actual broken/displaced parts (dust is visual particles,
+not extra simulated bodies). Energy includes translation and rotation;
+40 pixels represent one metre and one Matter mass unit represents one kilogram.
+Peak force estimates contact momentum transfer over one 1/60 s physics step.
+
+The unchanged kit dossier schema has no title field or title option. Its text
+contains the exact HTML title **TUMBLEWORKS**. The public submission name is
+set by the submission CLI: the eventual submitter must pass
+`--title "TUMBLEWORKS"` (without it, the service generates two words).
+This build does not submit. `main.ts` and both vendored libraries are unchanged.

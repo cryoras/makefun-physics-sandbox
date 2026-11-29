@@ -9,7 +9,7 @@ export const GOALS={
 export function resetGoals(s){s.goals=[false,false,false];s.cartCrossed=false;}
 
 export function updateGoals(s){
-  const m=s.metrics||{};const player=s.bodies.filter(b=>!b.plugin.challenge);const used=s.used||player.length;
+  const m=s.metrics||{};const player=s.bodies.filter(b=>!b.plugin.challenge&&!b.plugin.target);const used=s.used||player.length;
   if(!s.goals||s.goals.length!==3)resetGoals(s);
   if(s.mode==='free')s.goals=[used>=10,used>=25,s.time>=10&&m.stability>=50];
   if(s.mode==='tower')s.goals=[m.height>=8,s.time>=12&&m.stability>=60,used>0&&used<20];

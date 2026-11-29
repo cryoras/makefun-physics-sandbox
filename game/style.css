@@ -26,3 +26,12 @@ body:has(#result:not(.hidden)) #simulation{visibility:hidden}
 #goals{top:286px}
 .result{top:150px;right:32px;width:360px;padding:20px}
 .result h2{font-size:25px;margin:8px 0}.result p{margin:7px 0}.resultScore{margin:10px 0;padding-bottom:8px}.resultScore b{font-size:46px}.resultGrid{gap:8px;margin:11px 0}
+
+/* Ten priced tools and precision controls fit together in the original tray. */
+.part{height:43px;margin-top:4px;padding-left:52px}.part canvas{top:2px;left:0;width:47px;height:38px}.part b{font-size:10px}.part small{font-size:8px;letter-spacing:-.15px}.precision{margin-top:8px;padding-top:7px}.precision p{margin:5px 0}
+#objective{max-width:590px}#objective p{max-width:570px;line-height:1.5}
+#simulation{top:235px}#metrics{top:158px}#goals{top:290px;width:282px}
+#budgetRow{position:absolute;left:264px;top:254px;color:#aeb6ac;font-size:9px;letter-spacing:1px}#budgetRow b{color:#efc77c;margin-left:14px;font-size:13px;letter-spacing:0}
+#telemetry{position:absolute;left:264px;top:405px;width:218px;border-left:3px solid #b87f36;background:#182128dc;padding:11px 12px;color:#e8dfcb;pointer-events:none}#telemetry .eyebrow{color:#e8a33d;margin-bottom:8px}#telemetry div:not(.eyebrow){display:flex;align-items:center;justify-content:space-between;margin:6px 0}#telemetry span{font-size:8px;letter-spacing:1px;color:#98a49e}#telemetry b{font-size:16px}#telemetry small{font-size:9px;color:#d8b77c}body:has(#title:not(.hidden)) #telemetry,body:has(#title:not(.hidden)) #budgetRow{visibility:hidden}
+.part{height:39px}.part canvas{height:34px;width:44px;top:1px}.part small{font-size:7.5px}.precision{margin-top:7px}#live{left:540px;bottom:102px}
+.part{display:block;line-height:1.15}.part small{display:block;margin-top:3px}.precision p{line-height:1.1;margin:4px 0}
