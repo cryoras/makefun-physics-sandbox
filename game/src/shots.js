@@ -6,6 +6,6 @@ export function stageShot(name,s,build,tick){
   build.mode('wreck');build.demo();build.place('tnt',775,380);build.place('tnt',850,380);build.place('wood',756,210,Math.PI/2,true);build.place('wood',864,210,Math.PI/2,true);build.place('steel',810,150,0,true);build.run();
   for(let i=0;i<8;i++)tick(false);
   build.launch(800,430);build.launch(800,520);build.launch(800,575);
-  const steps=name==='result'?780:22;for(let i=0;i<steps;i++)tick(false);
+  const steps=name==='result'?780:28;for(let i=0;i<steps;i++)tick(false);
   if(name==='result')build.finish();
 }

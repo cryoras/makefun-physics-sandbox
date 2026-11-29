@@ -20,7 +20,7 @@ export function updateGoals(s){
     if(player.some(b=>b.label==='motor'&&b.position.x>985))s.cartCrossed=true;
     s.goals=[span,!!load,s.cartCrossed];
   }
-  if(s.mode==='wreck')s.goals=[m.destruction>=70,s.balls<3,m.destruction>=100];
+  if(s.mode==='wreck')s.goals=[m.destruction>=85,s.balls<3,m.destruction>=100];
   s.stars=s.goals.filter(Boolean).length;
   return s.goals;
 }
