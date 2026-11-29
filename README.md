@@ -27,9 +27,11 @@ Open **http://localhost:8080**. Play with keyboard and mouse.
 | Control | Action |
 | --- | --- |
 | Click a part in the toolbar, then click the grid | Place a part (grid snap + ghost preview) |
-| R / right-click | Rotate the part being placed |
+| R / Shift+R | Rotate 15° / 90° |
+| Right-click a placed part | Remove it |
+| G / 1–6 | Toggle snap / select a part |
 | Space or Run button | Start / pause the simulation |
-| Ctrl+Z / Undo button | Undo the last placement |
+| Z / Undo button | Undo the last placement |
 | Clear button | Clear the build |
 
 ## Screenshots
@@ -47,3 +49,30 @@ Deterministic, rendered from the game's own code with `seed=1`:
 - All assets local, zero network requests, system font stack only
 - Source split by job: `game/src/physics.js`, `parts.js`, `build.js`,
   `render.js`, `input.js`, `audio.js`, `shots.js`, `main.js`, `config.js`
+
+
+Bridge steel girders bolt automatically when their ends meet within 16 pixels.
+Ends resting on either ledge (near floor height) anchor to the workshop. Try
+six horizontal girders at x=464,592,720,848,976,1104 and y=648. Tower parts
+remain unanchored. In Wreck, run first, then click in the arena to fire each
+of three balls. Rebuild restores the last pre-simulation blueprint.
+
+## Export and capture
+
+With Node 22+ (TypeScript support) or Bun:
+
+```sh
+MAKEFUN_OUTPUT_DIR=/tmp/tumbleworks-output node main.ts
+```
+
+The exporter copies `game/`, `screenshots/`, and writes the official dossier.
+The unchanged kit library is `vendor/makefun-game.ts`.
+
+`tools/capture.cjs` starts its own local static server and uses Playwright
+Chromium at 1280×800, JPEG quality 88, to save the four unedited captures.
+It waits for `window.__shotReady` on the routes in `shots.json`. Set
+`PLAYWRIGHT_MODULE` to an installed Playwright package path if needed.
+All scenes use the real placement, launch, fixed-step physics and scoring code.
+
+Matter.js 0.20.0 is the supplied official minified build (MIT), SHA-256
+`72d30be0f579eb02ce1e0b6f9d359a4f392e6837e5a26ba8be5dbee7f88e24ae`.

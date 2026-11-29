@@ -1,0 +1,13 @@
+import {FIELD,STEP} from './config.js';
+export function createPhysics(s,audio){const engine=Matter.Engine.create({enableSleeping:true,positionIterations:8,velocityIterations:8});engine.gravity.y=1;function ground(mode){Matter.Composite.clear(engine.world,false);const rect=(x,y,w,h)=>Matter.Bodies.rectangle(x,y,w,h,{isStatic:true,label:'ground',friction:.85});Matter.Composite.add(engine.world,mode==='bridge'?[rect(390,704,270,80),rect(1120,704,280,80)]:[rect(760,704,1020,80)]);Matter.Composite.add(engine.world,[rect(243,450,20,700),rect(1270,450,20,700)]);Matter.Engine.clear(engine);}
+Matter.Events.on(engine,'collisionStart',ev=>{for(const pair of ev.pairs){const a=pair.bodyA,b=pair.bodyB;const speed=Math.hypot(a.velocity.x-b.velocity.x,a.velocity.y-b.velocity.y);if(speed<1.8)continue;const p=pair.collision.supports[0];if(!p)continue;s.shake=Math.min(5,speed*.24);audio.impact(speed,a.mass+b.mass>10);for(let i=0;i<Math.min(14,speed*2);i++)s.dust.push({x:p.x,y:p.y,vx:(s.random()-.5)*speed*1.7,vy:-s.random()*speed*.8,life:25+s.random()*20,size:1+s.random()*3});}});
+function step(){Matter.Engine.update(engine,STEP);s.time+=1/60;s.shake*=.86;for(const b of [...s.bodies]){b.plugin.trail.push({x:b.position.x,y:b.position.y});if(b.plugin.trail.length>7)b.plugin.trail.shift();if(b.position.y>950||b.position.x<-100||b.position.x>1400){Matter.Composite.remove(engine.world,b);s.bodies.splice(s.bodies.indexOf(b),1);}}for(const p of s.dust){p.x+=p.vx;p.y+=p.vy;p.vy+=.12;p.vx*=.96;p.life--;}s.dust=s.dust.filter(p=>p.life>0).slice(-350);}
+function boltBridge(){
+// Two pins at each meeting end give girders a rigid splice. Only bridge mode has support anchors.
+const beams=s.bodies.filter(b=>b.label==='steel');
+const endpoint=(b,sign,offset=0)=>Matter.Vector.rotate({x:sign*64,y:offset},b.angle);
+const worldPoint=(b,p)=>Matter.Vector.add(b.position,p);
+const pin=(a,pa,b,pb)=>Matter.Composite.add(engine.world,Matter.Constraint.create({bodyA:a,pointA:pa,bodyB:b,pointB:pb,length:0,stiffness:.95,damping:.12}));
+for(let i=0;i<beams.length;i++){const a=beams[i];for(const sign of [-1,1]){const pa=endpoint(a,sign),wa=worldPoint(a,pa);if((wa.x<524||wa.x>980)&&wa.y>630&&wa.y<664){for(const offset of [-6,6]){const point=endpoint(a,sign,offset);pin(a,point,null,worldPoint(a,point));}}for(let j=i+1;j<beams.length;j++){const b=beams[j];for(const end of [-1,1]){const pb=endpoint(b,end);if(Matter.Vector.magnitude(Matter.Vector.sub(wa,worldPoint(b,pb)))<17){for(const offset of [-6,6])pin(a,endpoint(a,sign,offset),b,endpoint(b,end,offset));}}}}}
+}
+return{engine,ground,step,boltBridge,add(b){Matter.Composite.add(engine.world,b);},remove(b){Matter.Composite.remove(engine.world,b);}};}
