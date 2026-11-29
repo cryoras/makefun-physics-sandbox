@@ -31,7 +31,17 @@ export function createRenderer(s,physics){
     for(const joint of Matter.Composite.allConstraints(physics.engine.world)){const a=Matter.Constraint.pointAWorld(joint),b=Matter.Constraint.pointBWorld(joint);let color=amber;if(s.heatmap&&joint.plugin){const v=Math.min(1,joint.plugin.strain||0);color=v>.7?'#d4573d':v>.3?'#e8a33d':'#65b477';}line(a.x,a.y,b.x,b.y,color,s.heatmap?3:1);c.fillStyle=color;c.beginPath();c.arc(a.x,a.y,3,0,7);c.fill();c.beginPath();c.arc(b.x,b.y,3,0,7);c.fill();}
     if(s.phase==='build'&&s.pointer.inside){const b=makePart(s.selected,s.pointer.x,s.pointer.y,s.angle);drawPart(c,b,true);c.setLineDash([4,4]);c.strokeStyle=amber;c.lineWidth=1;const p=b.plugin.part;if(p.r){c.beginPath();c.arc(b.position.x,b.position.y,p.r+6,0,7);c.stroke();}else{c.save();c.translate(b.position.x,b.position.y);c.rotate(b.angle);c.strokeRect(-p.w/2-5,-p.h/2-5,p.w+10,p.h+10);c.restore();}c.setLineDash([]);line(s.pointer.x-8,s.pointer.y,s.pointer.x+8,s.pointer.y,amber);line(s.pointer.x,s.pointer.y-8,s.pointer.x,s.pointer.y+8,amber);text(`${Math.round(s.angle*180/Math.PI)}°  /  CLICK TO PLACE`,s.pointer.x-45,s.pointer.y-30,9,amber,700);}
     c.restore();
-    const recent=['BLAST','SHATTER','COLLAPSE','DEMOLITION!'].map(kind=>s.popups.findLast(p=>p.text.startsWith(kind))).filter(Boolean);for(let i=0;i<recent.length;i++){const p=recent[i],age=s.time-p.born;c.save();c.globalAlpha=Math.min(1,(1.7-age)*2);c.font='900 18px system-ui';const x=Math.max(555,Math.min(1004-c.measureText(p.text).width,p.x)),y=405+i*39-age*22;c.lineWidth=5;c.strokeStyle='#20252b';c.strokeText(p.text,x,y);c.fillStyle=p.text.startsWith('BLAST')?'#ffd382':'#f5e8c8';c.fillText(p.text,x,y);c.restore();}
+    const recent=['BLAST','SHATTER','COLLAPSE','DEMOLITION!'].map(kind=>s.popups.findLast(p=>p.text.startsWith(kind))).filter(Boolean);
+    const labels=[],sim=document.getElementById('simulation');
+    const blocked=s.phase==='result'||s.title||!recent.length?[]:[{x:sim.offsetLeft,y:sim.offsetTop,w:sim.offsetWidth,h:sim.offsetHeight}];
+    const overlaps=(a,b)=>a.x<b.x+b.w+6&&a.x+a.w+6>b.x&&a.y<b.y+b.h+6&&a.y+a.h+6>b.y;
+    for(const p of recent){const age=s.time-p.born;c.save();c.globalAlpha=Math.min(1,(1.7-age)*2);c.font='900 18px system-ui';
+      const w=c.measureText(p.text).width,x=Math.max(264,Math.min(1250-w,p.x-w/2)),y=Math.max(154,Math.min(688,p.y-18-age*22));
+      let box={x,y:y-18,w,h:24};
+      // Prefer the event location, then nearby rows; reserve room for earlier labels and controls.
+      for(const offset of [0,-30,30,-60,60,-90,90,-120,120]){const candidate={x,y:Math.max(154,Math.min(670,y-18+offset)),w,h:24};if(![...blocked,...labels].some(b=>overlaps(candidate,b))){box=candidate;break;}}
+      if(blocked.some(b=>overlaps(box,b)))box.x=Math.min(box.x,1010-w);
+      labels.push(box);c.lineWidth=5;c.strokeStyle='#20252b';c.strokeText(p.text,box.x,box.y+18);c.fillStyle=p.text.startsWith('BLAST')?'#ffd382':'#f5e8c8';c.fillText(p.text,box.x,box.y+18);c.restore();}
     updateHUD();
   }
   function updateHUD(){

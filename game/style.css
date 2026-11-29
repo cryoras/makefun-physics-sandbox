@@ -35,3 +35,9 @@ body:has(#result:not(.hidden)) #simulation{visibility:hidden}
 #telemetry{position:absolute;left:264px;top:405px;width:218px;border-left:3px solid #b87f36;background:#182128dc;padding:11px 12px;color:#e8dfcb;pointer-events:none}#telemetry .eyebrow{color:#e8a33d;margin-bottom:8px}#telemetry div:not(.eyebrow){display:flex;align-items:center;justify-content:space-between;margin:6px 0}#telemetry span{font-size:8px;letter-spacing:1px;color:#98a49e}#telemetry b{font-size:16px}#telemetry small{font-size:9px;color:#d8b77c}body:has(#title:not(.hidden)) #telemetry,body:has(#title:not(.hidden)) #budgetRow{visibility:hidden}
 .part{height:39px}.part canvas{height:34px;width:44px;top:1px}.part small{font-size:7.5px}.precision{margin-top:7px}#live{left:540px;bottom:102px}
 .part{display:block;line-height:1.15}.part small{display:block;margin-top:3px}.precision p{line-height:1.1;margin:4px 0}
+
+/* Results retain a separate live metrics row above the card. */
+body:has(#result:not(.hidden)) #metrics{top:158px;right:28px}
+body:has(#result:not(.hidden)) .result{top:224px;padding:16px}
+body:has(#result:not(.hidden)) .result h2{font-size:23px}
+body:has(#result:not(.hidden)) .resultScore b{font-size:40px}
